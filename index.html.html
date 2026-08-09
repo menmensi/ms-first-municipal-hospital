@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>市第一医院 · First Municipal Hospital | 官网</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+      color: #0b2b44;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    :root {
+      --primary-blue: #004e7c;
+      --secondary-blue: #2a7faa;
+      --accent-blue: #5ba4c7;
+      --light-blue: #e2f0f9;
+      --soft-white: #ffffff;
+      --border-light: #c9ddec;
+      --shadow-sm: 0 10px 25px rgba(0, 78, 124, 0.07);
+      --shadow-card: 0 15px 30px rgba(0, 78, 124, 0.12);
+      --shadow-hover: 0 20px 35px rgba(0, 78, 124, 0.18);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(10, 75, 122, 0.15);
+      padding: 14px 0;
+      box-shadow: 0 8px 24px rgba(0, 78, 124, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .logo-area:hover {
+      transform: scale(1.02);
+    }
+
+    .logo-icon {
+      font-size: 2.6rem;
+      color: var(--primary-blue);
+      filter: drop-shadow(0 4px 6px rgba(0,78,124,0.2));
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--primary-blue);
+      line-height: 1.2;
+    }
+    .logo-text span {
+      font-weight: 400;
+      color: var(--secondary-blue);
+      font-size: 0.9rem;
+      display: block;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #103a58;
+      font-size: 1.05rem;
+      padding: 8px 4px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-links a i {
+      font-size: 1rem;
+      color: var(--secondary-blue);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-bottom-color: var(--secondary-blue);
+      color: var(--primary-blue);
+      transform: translateY(-1px);
+    }
+
+    .search-box-header {
+      display: flex;
+      align-items: center;
+      background: var(--light-blue);
+      border-radius: 50px;
+      padding: 4px 8px 4px 22px;
+      border: 1px solid var(--border-light);
+      transition: box-shadow 0.2s;
+    }
+    .search-box-header:focus-within {
+      box-shadow: 0 0 0 3px rgba(42,127,170,0.2);
+    }
+
+    .search-box-header input {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-size: 0.95rem;
+      width: 210px;
+      outline: none;
+      color: #0b2b44;
+    }
+    .search-box-header input::placeholder {
+      color: #6b8ba0;
+      font-style: italic;
+    }
+
+    .search-box-header button {
+      background: var(--primary-blue);
+      border: none;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-box-header button:hover {
+      background: #1b6390;
+      transform: scale(1.05);
+    }
+
+    .hero {
+      background: linear-gradient(105deg, #d4e8f7 0%, #bdd9f2 100%);
+      padding: 55px 0;
+      border-bottom: 2px solid rgba(0,78,124,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text h2 {
+      font-size: 2.7rem;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .hero-text .english-sub {
+      font-size: 1.2rem;
+      color: #1a5270;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: block;
+      font-style: italic;
+    }
+    .hero-text p {
+      font-size: 1.15rem;
+      color: #1e405b;
+      max-width: 500px;
+    }
+
+    .hero-search {
+      background: var(--soft-white);
+      border-radius: 60px;
+      padding: 6px 6px 6px 26px;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+      width: 380px;
+      transition: box-shadow 0.3s;
+    }
+    .hero-search:focus-within {
+      box-shadow: 0 0 0 4px rgba(42,127,170,0.25);
+    }
+    .hero-search input {
+      flex: 1;
+      border: none;
+      padding: 15px 0;
+      font-size: 1rem;
+      outline: none;
+      background: transparent;
+    }
+    .hero-search button {
+      background: var(--primary-blue);
+      border: none;
+      color: white;
+      padding: 14px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .hero-search button:hover {
+      background: #0b5780;
+      transform: scale(1.02);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin: 45px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--accent-blue);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title .en-title {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--secondary-blue);
+      letter-spacing: 0.5px;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
+      margin: 20px 0 45px;
+    }
+
+    .card {
+      background: var(--soft-white);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(201, 221, 236, 0.7);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 5px;
+      background: var(--secondary-blue);
+      border-radius: 0 8px 8px 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-blue);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card i {
+      color: var(--secondary-blue);
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      background: var(--light-blue);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      color: var(--primary-blue);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card h3 .en {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #5b8aa8;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .card p {
+      color: #2a4b66;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .badge {
+      background: var(--light-blue);
+      color: var(--primary-blue);
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--secondary-blue);
+      color: var(--secondary-blue);
+      padding: 9px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s;
+      font-size: 0.9rem;
+      width: fit-content;
+    }
+    .btn-outline:hover {
+      background: var(--secondary-blue);
+      color: white;
+      border-color: var(--secondary-blue);
+    }
+
+    .expert-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: var(--soft-white);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s;
+    }
+    .expert-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-blue);
+    }
+    .expert-avatar {
+      font-size: 3.8rem;
+      color: var(--primary-blue);
+      background: var(--light-blue);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .expert-info h3 {
+      color: var(--primary-blue);
+      font-size: 1.6rem;
+    }
+    .expert-meta {
+      color: #2c7da0;
+      font-weight: 600;
+      margin: 6px 0;
+    }
+
+    .search-result-item {
+      background: white;
+      border-radius: 20px;
+      padding: 20px 26px;
+      margin-bottom: 16px;
+      border-left: 7px solid var(--secondary-blue);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+    .search-result-item:hover {
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      border-collapse: collapse;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+    }
+    th {
+      background: var(--primary-blue);
+      color: white;
+      padding: 14px;
+      font-weight: 600;
+      text-align: left;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    footer {
+      background: #003652;
+      color: #e0eff9;
+      padding: 32px 0;
+      margin-top: 60px;
+      font-size: 0.95rem;
+    }
+
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+      animation: fade 0.3s ease;
+    }
+    @keyframes fade {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-content {
+        flex-direction: column;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      .hero-search {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-area" id="logoHome">
+        <i class="fas fa-hospital-alt logo-icon"></i>
+        <div class="logo-text">市第一医院<span>First Municipal Hospital</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active" data-page="home"><i class="fas fa-home"></i> 首页 <span style="font-weight:300;">Home</span></a>
+        <a href="#" data-page="experts"><i class="fas fa-user-md"></i> 专家 <span style="font-weight:300;">Experts</span></a>
+        <a href="#" data-page="searchPage"><i class="fas fa-search"></i> 搜索 <span style="font-weight:300;">Search</span></a>
+        <a href="#" class="nav-placeholder" data-msg="健康管理"><i class="fas fa-heart"></i> 健康管理 <span style="font-weight:300;">Health</span></a>
+        <a href="#" class="nav-placeholder" data-msg="预约挂号"><i class="fas fa-calendar-check"></i> 预约挂号 <span style="font-weight:300;">Appointment</span></a>
+        <a href="#" class="nav-placeholder" data-msg="就医指南"><i class="fas fa-info-circle"></i> 就医指南 <span style="font-weight:300;">Guide</span></a>
+      </div>
+      <div class="search-box-header">
+        <input type="text" id="quickSearchInput" placeholder="Search doctor or report..." />
+        <button id="quickSearchBtn"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="homePage" class="page active">
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h2>守护健康 · 仁心仁术</h2>
+          <span class="english-sub">Caring for Life, Advancing Health</span>
+          <p>汇集顶尖专家团队，提供精准医疗报告与前沿健康资讯。Comprehensive care for you and your family.</p>
+        </div>
+        <div class="hero-search">
+          <input type="text" id="heroSearchInput" placeholder="医生姓名 / 报告关键词" />
+          <button id="heroSearchBtn"><i class="fas fa-search"></i> 搜索</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="section-title">🏥 特色服务 <span class="en-title">Our Services</span></div>
+      <div class="grid">
+        <div class="card"><i class="fas fa-heartbeat"></i><h3>心血管中心 <span class="en">Cardiology</span></h3><p>顶尖介入治疗与心脏康复</p><a href="#" class="btn-outline">了解详情</a></div>
+        <div class="card"><i class="fas fa-brain"></i><h3>神经医学 <span class="en">Neurology</span></h3><p>脑健康管理与卒中救治</p><a href="#" class="btn-outline">了解详情</a></div>
+        <div class="card"><i class="fas fa-bone"></i><h3>骨科关节 <span class="en">Orthopedics</span></h3><p>微创关节置换与运动医学</p><a href="#" class="btn-outline">了解详情</a></div>
+        <div class="card"><i class="fas fa-child"></i><h3>儿科中心 <span class="en">Pediatrics</span></h3><p>儿童保健与生长发育评估</p><a href="#" class="btn-outline">了解详情</a></div>
+      </div>
+
+      <div class="section-title">📢 科室动态 <span class="en-title">Department News</span></div>
+      <div class="grid" id="newsGrid"></div>
+
+      <div class="section-title">📅 门诊排班 <span class="en-title">Outpatient Schedule</span></div>
+      <div style="overflow-x: auto;">
+        <table id="scheduleTable"></table>
+      </div>
+
+      <div class="section-title" style="margin-top: 50px;">📋 最新健康报告 <span class="en-title">Health Reports & Articles</span></div>
+      <div class="grid" id="reportGrid"></div>
+    </div>
+  </div>
+
+  <div id="expertsPage" class="page">
+    <div class="container">
+      <div class="section-title">👨‍⚕️ 专家团队 <span class="en-title">Medical Experts</span></div>
+      <div id="expertListContainer"></div>
+    </div>
+  </div>
+
+  <div id="searchPage" class="page">
+    <div class="container">
+      <div class="section-title" id="searchTitle">🔍 搜索结果 <span class="en-title">Search Results</span></div>
+      <div id="searchResultsContainer"><p style="color:#2c7da0;">请输入关键词查找医生或报告。</p></div>
+    </div>
+  </div>
+
+  <div id="expertDetailPage" class="page">
+    <div class="container">
+      <button id="backToExpertsBtn" class="btn-outline" style="margin:24px 0;"><i class="fas fa-arrow-left"></i> 返回专家列表</button>
+      <div id="expertDetailContent"></div>
+    </div>
+  </div>
+
+  <div id="articleDetailPage" class="page">
+    <div class="container">
+      <button id="backToSearchBtn" class="btn-outline" style="margin:24px 0;"><i class="fas fa-arrow-left"></i> 返回搜索结果</button>
+      <div id="articleDetailContent"></div>
+    </div>
+  </div>
+
+  <div id="newsDetailPage" class="page">
+    <div class="container">
+      <button id="backToHomeFromNewsBtn" class="btn-outline" style="margin:24px 0;"><i class="fas fa-arrow-left"></i> 返回首页</button>
+      <div id="newsDetailContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="text-align: center; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <p>© 2026 市第一医院 · First Municipal Hospital</p>
+      <p style="font-size:0.9rem;">地址：健康路888号 | 电话：0591-12345678</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const experts = [
+        {
+          id: 1, name: "叶山白夜", title: "骨科副主任医师", dept: "骨科（脊柱外科/关节外科）",
+          desc: "擅长脊柱退行性疾病、微创脊柱手术及关节置换。",
+          full: `【教育背景】\n国内知名医科大学临床医学八年制（本硕博连读）\n海外知名医学中心脊柱外科访问学者\n\n【临床专长】\n叶山白夜医师长期从事骨科疾病的临床诊疗与基础研究，擅长脊柱退行性疾病、脊柱骨折及脊髓损伤的外科治疗，尤其在微创脊柱手术领域积累了丰富经验；同时精通髋、膝关节置换及翻修手术，对复杂关节周围骨折的内固定治疗具有较高造诣。其手术风格精准、果断、创伤小、恢复快。\n\n【学术成就】\n- 在核心期刊及SCI收录期刊发表论文十余篇\n- 多次应邀在全国骨科年会作专题报告\n- 致力于推动微创脊柱技术的规范化培训与基层推广\n\n【工作风格】\n叶山白夜医师注重规范化、精细化诊疗，诊室及手术台旁言语精炼，却总能在最短时间内抓住病情关键所在。他善于用极简的语言让患者理解复杂的治疗方案，对每一位患者的长期康复均保持持续追踪——也正因如此，即便门诊号源再满，仍有不计其数的老患者专程等他复查。\n\n【门诊时间】\n专家门诊：每周一上午、周三下午\n预约方式：医院官方微信公众号 / 电话预约挂号平台\n因临床工作安排，门诊时间偶有调整，建议提前通过线上平台查询确认。`
+        },
+        {
+          id: 2, name: "雾凇辻肆", title: "心血管内科主治医师", dept: "心血管内科",
+          desc: "擅长复杂冠脉介入治疗及结构性心脏病微创介入。",
+          full: `【教育背景】\n国内顶尖医科大学临床医学八年制硕士毕业。\n曾赴国际知名心血管病中心进行为期一年的访问学者交流，专攻结构性心脏病介入治疗。\n\n【临床专长】\n1. 冠心病介入治疗：擅长复杂冠状动脉病变（如左主干病变、分叉病变、慢性完全闭塞病变）的介入诊疗，手术技术精准细致。\n2. 结构性心脏病：对先天性心脏病（如房间隔缺损、室间隔缺损、动脉导管未闭）的微创介入封堵治疗有深入研究。\n3. 药物优化治疗：在高血压、心力衰竭、心律失常等常见心血管疾病的长期药物管理和个体化方案制定方面经验丰富。\n\n【学术成就】\n- 作为主要参与者完成国家级自然科学基金项目1项，省级课题2项。\n- 在国内外核心期刊发表学术论文10余篇，其中以第一作者身份发表SCI论文5篇。\n- 多次受邀在省级心血管病学术年会上进行专题报告和手术演示。\n\n【工作风格】\n雾凇医生是一位严谨、细致、沉稳的临床医生。他对待工作一丝不苟，始终将患者的安全与疗效放在首位。在诊疗过程中，他注重与患者的沟通，能用平实的语言耐心解释复杂的病情，让患者充分了解治疗方案并建立信任。他善于在术前进行全面评估，在术中做到精准操作，为患者追求最好的远期预后。他沉稳冷静的性格，也让许多危重症患者家属感到安心。\n\n【门诊时间】\n出诊时间：每周四 下午 13:00 - 17:00\n预约方式：医院官方微信公众号 / 电话预约挂号平台\n因临床工作安排，门诊时间偶有调整，建议提前通过线上平台查询确认。`
+        },
+        {
+          id: 3, name: "柚柚", title: "儿科科副主治医师", dept: "Neurology Center",
+          desc: "主攻小儿神经内科，耐心细致。",
+          full: "从事儿科临床工作数余年，擅长儿童呼吸系统疾病（如哮喘、慢性咳嗽）及过敏性疾病的诊治。对新生儿危重症抢救有丰富经验。现任省医学会儿科分会委员，在核心期刊发表论文10余篇。致力于为患儿提供精准、温和的诊疗方案。."
+        }
+      ];
+
+      const articles = [
+        { id: 101, title: "2025年度健康体检报告", type: "报告 Report", summary: "涵盖血常规、肝功能等核心指标分析。",
+          content: "详细报告内容：各项指标均在正常范围，建议保持低盐饮食。Comprehensive annual check-up report.",
+          html: `<div style="border:1px solid #d4e2f0; border-radius:16px; padding:20px; background:#fff;"><h4 style="color:#004e7c; margin-top:0;">📋 报告结论</h4><p>各项指标均在正常范围，建议保持低盐饮食。</p><p style="color:#5b8aa8;"><em>Comprehensive annual check-up report.</em></p></div>`
+        },
+        { id: 102, title: "糖尿病早期预防指南", type: "报告 Report", summary: "生活方式干预与血糖监测。",
+          content: "指南指出定期筛查糖化血红蛋白至关重要。Guidelines for diabetes prevention.",
+          html: `<div style="border:1px solid #d4e2f0; border-radius:16px; padding:20px; background:#fff;"><h4 style="color:#004e7c; margin-top:0;">📋 核心建议</h4><p>定期筛查糖化血红蛋白至关重要。</p><p style="color:#5b8aa8;"><em>Guidelines for diabetes prevention.</em></p></div>`
+        },
+        { id: 103, title: "心脏术后康复要点", type: "文章 Article", summary: "张仁和团队最新研究。",
+          content: "术后康复需循序渐进，包括心理调适与运动计划。Cardiac rehabilitation essentials.",
+          html: `<div style="border:1px solid #d4e2f0; border-radius:16px; padding:20px; background:#fff;"><h4 style="color:#004e7c; margin-top:0;">📝 文章摘要</h4><p>术后康复需循序渐进，包括心理调适与运动计划。</p><p style="color:#5b8aa8;"><em>Cardiac rehabilitation essentials.</em></p></div>`
+        },
+        { id: 104, title: "儿童生长发育评估标准", type: "报告 Report", summary: "0-6岁身高体重参考。",
+          content: "根据WHO标准更新，附生长曲线图。Pediatric growth assessment.",
+          html: `<div style="border:1px solid #d4e2f0; border-radius:16px; padding:20px; background:#fff;"><h4 style="color:#004e7c; margin-top:0;">📋 标准说明</h4><p>根据WHO标准更新，附生长曲线图。</p><p style="color:#5b8aa8;"><em>Pediatric growth assessment.</em></p></div>`
+        },
+        { id: 105, title: "影像诊断新进展", type: "文章 Article", summary: "AI辅助肺部结节识别。",
+          content: "介绍深度学习在CT影像中的应用。Advances in imaging diagnostics.",
+          html: `<div style="border:1px solid #d4e2f0; border-radius:16px; padding:20px; background:#fff;"><h4 style="color:#004e7c; margin-top:0;">📝 技术前沿</h4><p>介绍深度学习在CT影像中的应用。</p><p style="color:#5b8aa8;"><em>Advances in imaging diagnostics.</em></p></div>`
+        },
+        { id: 106, title: "老年骨质疏松防治", type: "报告 Report", summary: "钙质摄入与运动建议。",
+          content: "预防跌倒与骨折的社区管理方案。Osteoporosis management in elderly.",
+          html: `<div style="border:1px solid #d4e2f0; border-radius:16px; padding:20px; background:#fff;"><h4 style="color:#004e7c; margin-top:0;">📋 社区方案</h4><p>预防跌倒与骨折的社区管理方案。</p><p style="color:#5b8aa8;"><em>Osteoporosis management in elderly.</em></p></div>`
+        },
+        // 隐藏彩蛋1：车祸报告
+        { 
+          id: 107, title: "健康体检报告 - 叶山白夜 (2012)", type: "报告 Report", 
+          summary: "车祸外伤后多处骨折及营养不良评估。主检医师：陈志远。", hidden: true,
+          content: `报告编号：2012-0815-ORTH-007\n...`, // 保留完整文本用于搜索，实际展示用html字段
+          html: `<div style="background:white; border-radius:24px; padding:24px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+            <h3 style="color:#004e7c;">报告编号：2012-0815-ORTH-007</h3>
+            <p style="color:#5b8aa8;">体检日期：2012年08月15日 · 报告出具日期：2012年08月17日</p>
+            <hr style="margin:16px 0; border-color:#d4e2f0;">
+            <div style="display:grid; gap:16px;">
+              <div><strong>姓名：</strong>叶山白夜 &nbsp; <strong>性别：</strong>男 &nbsp; <strong>年龄：</strong>15岁</div>
+              <div><strong>主诉：</strong>车祸外伤致全身多处疼痛、活动受限3小时</div>
+            </div>
+            <h4 style="color:#004e7c; margin-top:20px;">📊 体格检查</h4>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+              <thead><tr><th>项目</th><th>结果</th><th>参考范围</th><th>提示</th></tr></thead>
+              <tbody>
+                <tr><td>身高</td><td>176 cm</td><td>—</td><td>正常</td></tr>
+                <tr><td>体重</td><td>42.5 kg</td><td>—</td><td style="color:red;">偏低</td></tr>
+                <tr><td>BMI</td><td>16.2 kg/m²</td><td>18.5-24.9</td><td style="color:red;">偏低</td></tr>
+                <tr><td>血压</td><td>106/68 mmHg</td><td>90/60-120/80</td><td>偏低</td></tr>
+                <tr><td>脉搏</td><td>98 次/分</td><td>60-100</td><td>偏快</td></tr>
+              </tbody>
+            </table>
+            <h4 style="color:#004e7c;">📋 影像学检查</h4>
+            <p>右桡骨中段骨折（闭合性，轻度成角）、左胫骨中下段骨折（闭合性，斜行）、右腓骨上段骨折（闭合性，横断）</p>
+            <h4 style="color:#004e7c;">🧪 实验室检查</h4>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+              <thead><tr><th>项目</th><th>结果</th><th>参考范围</th><th>提示</th></tr></thead>
+              <tbody>
+                <tr><td>白细胞(WBC)</td><td>12.8×10⁹/L</td><td>4.0-10.0</td><td style="color:red;">升高</td></tr>
+                <tr><td>血红蛋白(Hb)</td><td>108 g/L</td><td>120-160</td><td style="color:red;">偏低</td></tr>
+                <tr><td>C反应蛋白(CRP)</td><td>46.8 mg/L</td><td><8.0</td><td style="color:red;">显著升高</td></tr>
+                <tr><td>白蛋白(ALB)</td><td>32.5 g/L</td><td>35-55</td><td style="color:red;">偏低</td></tr>
+              </tbody>
+            </table>
+            <h4 style="color:#004e7c;">⚕️ 营养评估</h4>
+            <p>中度至重度蛋白质-能量营养不良，体重/年龄比 < 第3百分位。</p>
+            <h4 style="color:#004e7c;">✅ 总检结论</h4>
+            <ul><li>多处骨折（肋骨、桡骨、胫骨、腓骨）</li><li>中度营养不良</li><li>创伤后炎性反应</li></ul>
+            <p style="margin-top:16px;"><strong>主检医师：</strong>陈志远 · <strong>审核医师：</strong>林秀芳</p>
+            <p style="color:#888; font-size:0.9rem;">本报告仅反映本次体检状况，仅供临床参考。</p>
+          </div>`
+        },
+        // 隐藏彩蛋2：酗酒肝功能报告
+        {
+          id: 108, title: "肝功能及血液生化检验报告 - 叶山白夜 (2022)", type: "报告 Report",
+          summary: "酒精性肝损伤、GGT重度升高、凝血功能轻度异常。送检医师：赵主任。", hidden: true,
+          content: `市第一医院 检验报告单 姓名：叶山白夜 性别：男 年龄：28岁 科室：骨科 病历号：CT-0917 送检医师：赵主任 标本类型：静脉血（空腹） 检验日期：2022年03月09日 ...`, // 搜索用完整文本
+          html: `
+            <div style="background:white; border-radius:24px; padding:24px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+              <h3 style="color:#004e7c;">市第一医院 检验报告单</h3>
+              <p><strong>姓名：</strong>叶山白夜 &nbsp; <strong>性别：</strong>男 &nbsp; <strong>年龄：</strong>28岁 &nbsp; <strong>科室：</strong>骨科（本院职工）</p>
+              <p><strong>病历号：</strong>CT-0917 &nbsp; <strong>送检医师：</strong>赵主任（消化内科） &nbsp; <strong>标本：</strong>静脉血（空腹）</p>
+              <p><strong>检验日期：</strong>2022年03月09日 &nbsp; <strong>报告日期：</strong>2022年03月09日</p>
+              <hr style="margin:16px 0; border-color:#d4e2f0;">
+
+              <h4 style="color:#004e7c;">一、肝功能常规</h4>
+              <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+                <thead><tr><th>检验项目</th><th>结果</th><th>参考范围</th><th>异常提示</th></tr></thead>
+                <tbody>
+                  <tr><td>ALT</td><td style="color:red;">187 U/L ↑</td><td>9 – 50</td><td>显著升高</td></tr>
+                  <tr><td>AST</td><td style="color:red;">296 U/L ↑</td><td>15 – 40</td><td>显著升高，AST/ALT > 1.5</td></tr>
+                  <tr><td>GGT</td><td style="color:red;">412 U/L ↑</td><td>10 – 60</td><td>重度升高</td></tr>
+                  <tr><td>ALP</td><td>98 U/L</td><td>45 – 125</td><td>临界高值</td></tr>
+                  <tr><td>总胆红素</td><td style="color:red;">21.6 μmol/L</td><td>3.4 – 17.1</td><td>轻度升高</td></tr>
+                  <tr><td>直接胆红素</td><td style="color:red;">8.2 μmol/L</td><td>0 – 6.8</td><td>轻度升高</td></tr>
+                  <tr><td>总蛋白</td><td>68.3 g/L</td><td>65 – 85</td><td>正常</td></tr>
+                  <tr><td>白蛋白</td><td>41.2 g/L</td><td>40 – 55</td><td>临界低值</td></tr>
+                  <tr><td>前白蛋白</td><td style="color:red;">180 mg/L ↓</td><td>200 – 400</td><td>降低</td></tr>
+                </tbody>
+              </table>
+
+              <h4 style="color:#004e7c;">二、凝血功能</h4>
+              <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+                <thead><tr><th>项目</th><th>结果</th><th>参考范围</th><th>提示</th></tr></thead>
+                <tbody>
+                  <tr><td>PT</td><td style="color:red;">14.8 秒</td><td>11.0 – 13.5</td><td>轻度延长</td></tr>
+                  <tr><td>INR</td><td style="color:red;">1.32</td><td>0.85 – 1.15</td><td>轻度延长</td></tr>
+                </tbody>
+              </table>
+
+              <h4 style="color:#004e7c;">三、血常规（部分）</h4>
+              <p>平均红细胞体积(MCV)：<span style="color:red;">102.5 fL</span>（参考82-98 fL）——升高，符合酒精性骨髓抑制。</p>
+
+              <h4 style="color:#004e7c;">四、影像学备注</h4>
+              <p>肝脏超声：肝脏体积增大，实质回声增粗，符合酒精性脂肪肝合并早期肝纤维化。门静脉内径1.2 cm（正常≤1.3 cm）。</p>
+
+              <h4 style="color:#004e7c;">五、诊断性小结</h4>
+              <ol>
+                <li>肝细胞损伤明显：ALT、AST显著升高，AST/ALT>1.5，典型酒精性肝损伤。</li>
+                <li>胆道系统受损：GGT重度升高（412 U/L）。</li>
+                <li>肝脏储备功能下降：前白蛋白降低，凝血时间延长，处于代偿期边缘。</li>
+                <li>酒精性骨髓抑制：MCV升高。</li>
+              </ol>
+
+              <h4 style="color:#004e7c;">六、临床建议</h4>
+              <p><strong>1. 即刻措施：</strong>立即停止饮酒；保肝治疗（水飞蓟素+多烯磷脂酰胆碱），至少4周。</p>
+              <p><strong>2. 生活干预：</strong>保证每日7小时睡眠，增加优质蛋白摄入。</p>
+              <p><strong>3. 随访：</strong>消化内科每2周复查肝功能；若指标不降或出现腹水、黄疸加重需住院。</p>
+
+              <p style="margin-top:20px;"><strong>报告医师：</strong>陈 检验师 &nbsp; <strong>审核医师：</strong>王 副主任检验师</p>
+              <p style="color:#888; font-size:0.9rem;">—— 本报告仅对本次标本负责 ——</p>
+              <div style="background:#fef3e6; padding:12px; border-left:4px solid #e67e22; border-radius:8px; margin-top:16px;">
+                <strong>⚠️ 附注（骨科内部备注）：</strong>叶主任近三个月晨起手部震颤，握笔写字有生疏感，一周前洗手间晕厥约30秒。赵主任建议立即申请停刀休假，配合治疗及心理干预。
+              </div>
+            </div>
+          `
+        }
+      ];
+
+      const newsList = [
+        { title: "骨科成功开展首例机器人辅助脊柱微创手术", date: "2026-07-28", content: "近日，市第一医院骨科叶山白夜副主任医师团队成功完成本院首例“天玑”骨科手术机器人辅助下的腰椎滑脱微创复位内固定术。患者因腰椎滑脱导致长期腰痛及下肢放射痛，传统开放手术创伤大、恢复慢。术前团队通过三维CT扫描精确规划螺钉置入路径，术中机器人机械臂精准导向，经皮植入4枚椎弓根螺钉，手术切口仅1.5厘米，出血量不足50毫升。术后患者疼痛即刻缓解，次日即下床活动。叶山白夜医师表示，机器人辅助技术将导航误差控制在亚毫米级别，极大提高了脊柱手术的安全性和精准度，尤其适用于复杂解剖变异病例。此次手术的成功标志着我院骨科在智能微创领域迈入省内先进行列，未来将逐步推广至更多脊柱及关节手术，造福广大患者。骨科将继续依托数字化技术，打造精准、微创、快速康复的诊疗体系。" },
+        { title: "心血管内科荣获国家级胸痛中心再认证", date: "2026-06-15", content: "2026年6月，市第一医院心血管内科顺利通过国家胸痛中心总部再认证，标志着我院急性心肌梗死等胸痛急症的救治能力持续保持国内先进水平。过去三年间，胸痛中心年接诊急性胸痛患者超2000例，急诊PCI（经皮冠状动脉介入治疗）平均门-球时间缩短至68分钟，远优于国际标准的90分钟。雾凇辻肆主治医师作为介入团队核心成员，参与了大量复杂冠脉病变的急诊手术，其精准的操作和沉着冷静的判断多次在危急时刻挽救患者生命。此外，中心还建立了“院前急救-院内绿色通道-重症监护”无缝衔接体系，并通过定期下社区开展胸痛知识宣教，显著提高了区域协同救治效率。此次再认证不仅是对过往成绩的肯定，更对未来的质量控制提出了更高要求。心血管内科将以此为契机，继续优化流程，引进新技术，为全市人民的心脏健康保驾护航。" },
+        { title: "神经内科在阿尔茨海默病早期诊断研究中取得突破", date: "2026-08-01", content: "市第一医院神经内科李思颖副主任医师团队近期在阿尔茨海默病（AD）早期诊断生物标志物研究中取得重要进展。课题组通过对300余例轻度认知障碍患者进行为期两年的纵向追踪，发现脑脊液中特定磷酸化tau蛋白（p-tau217）联合神经丝轻链（NfL）的检测方案，可将AD早期诊断准确率提升至91%，比传统影像学方法提前约2-3年预警疾病进展。相关研究成果已发表于国际神经病学期刊《Neurology》上。李思颖医生介绍，该发现有助于在患者尚未出现明显脑萎缩时即启动干预治疗，为延缓疾病进程争取宝贵时间窗。目前神经内科已开设记忆障碍专病门诊，将此项血液及脑脊液检测技术应用于临床筛查，并联合康复科开展认知训练等非药物干预。未来科室计划开展更大规模的多中心研究，推动建立适合中国人群的AD早期诊断标准。" }
+      ];
+
+      const scheduleData = [
+        { name: "叶山白夜", dept: "骨科", title: "副主任医师", time: "周一上午、周三下午" },
+        { name: "雾凇辻肆", dept: "心血管内科", title: "主治医师", time: "周四下午 13:00-17:00" },
+        { name: "李思颖", dept: "神经内科", title: "副主任医师", time: "周二上午、周五上午" },
+        { name: "陈志远", dept: "骨科", title: "主任医师", time: "周一全天" },
+        { name: "林秀芳", dept: "儿科", title: "主任医师", time: "周三上午、周四上午" },
+        { name: "赵明杰", dept: "消化内科", title: "主治医师", time: "周二下午、周五下午" },
+        { name: "周雅文", dept: "内分泌科", title: "副主任医师", time: "周一上午、周四下午" }
+      ];
+
+      function renderHomeReports() {
+        const grid = document.getElementById('reportGrid');
+        if (!grid) return;
+        const reportArticles = articles.filter(a => !a.hidden);
+        grid.innerHTML = reportArticles.map(art => `
+          <div class="card">
+            <i class="far fa-file-alt"></i>
+            <h3>${art.title} <span class="en">${art.type.includes('Report') ? 'Report' : 'Article'}</span></h3>
+            <p>${art.summary}</p>
+            <span class="badge">${art.type}</span>
+            <button class="btn-outline view-home-article" data-id="${art.id}" style="margin-top:12px;">阅读详情</button>
+          </div>
+        `).join('');
+        document.querySelectorAll('.view-home-article').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const article = articles.find(a => a.id === id);
+            if (article) showArticleDetail(article);
+          });
+        });
+      }
+
+      function renderNews() {
+        const grid = document.getElementById('newsGrid');
+        if (!grid) return;
+        grid.innerHTML = newsList.map((item, index) => `
+          <div class="card">
+            <i class="far fa-newspaper"></i>
+            <h3>${item.title}</h3>
+            <p style="color:#5b8aa8; font-size:0.85rem; margin-bottom:8px;">📅 ${item.date}</p>
+            <p style="flex:1;">${item.content.substring(0, 80)}...</p>
+            <button class="btn-outline view-news" data-index="${index}" style="margin-top:12px;">阅读全文</button>
+          </div>
+        `).join('');
+        document.querySelectorAll('.view-news').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.index);
+            const newsItem = newsList[index];
+            if (newsItem) showNewsDetail(newsItem);
+          });
+        });
+      }
+
+      function showNewsDetail(newsItem) {
+        document.getElementById('newsDetailContent').innerHTML = `
+          <div style="background:white; border-radius:28px; padding:36px; box-shadow:var(--shadow-card);">
+            <h2 style="color:var(--primary-blue); margin-bottom:8px;">${newsItem.title}</h2>
+            <p style="color:#5b8aa8; font-size:0.9rem; margin-bottom:20px;">📅 ${newsItem.date}</p>
+            <hr style="border-color:var(--border-light); margin-bottom:20px;">
+            <pre style="white-space: pre-wrap; font-family: inherit; font-size:1.05rem; background: #f9fcff; padding: 20px; border-radius: 16px; line-height: 1.7;">${newsItem.content}</pre>
+          </div>
+        `;
+        showPage('newsDetail');
+      }
+
+      function renderSchedule() {
+        const table = document.getElementById('scheduleTable');
+        if (!table) return;
+        let html = `<thead><tr><th>医生姓名</th><th>科室</th><th>职称</th><th>门诊时间</th></tr></thead><tbody>`;
+        scheduleData.forEach(row => {
+          html += `<tr><td style="font-weight:600;">${row.name}</td><td>${row.dept}</td><td>${row.title}</td><td>${row.time}</td></tr>`;
+        });
+        html += '</tbody>';
+        table.innerHTML = html;
+      }
+
+      const pages = {
+        home: document.getElementById('homePage'),
+        experts: document.getElementById('expertsPage'),
+        searchPage: document.getElementById('searchPage'),
+        expertDetail: document.getElementById('expertDetailPage'),
+        articleDetail: document.getElementById('articleDetailPage'),
+        newsDetail: document.getElementById('newsDetailPage')
+      };
+
+      function showPage(pageId) {
+        Object.values(pages).forEach(p => p.classList.remove('active'));
+        if (pages[pageId]) pages[pageId].classList.add('active');
+        document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+        if (pageId === 'home' || pageId === 'newsDetail') {
+          document.querySelector('[data-page="home"]').classList.add('active');
+        } else if (pageId === 'experts' || pageId === 'expertDetail') {
+          document.querySelector('[data-page="experts"]').classList.add('active');
+        } else if (pageId === 'searchPage' || pageId === 'articleDetail') {
+          document.querySelector('[data-page="searchPage"]').classList.add('active');
+        }
+      }
+
+      function renderExpertList() {
+        const container = document.getElementById('expertListContainer');
+        if (!container) return;
+        container.innerHTML = experts.map(exp => `
+          <div class="expert-card">
+            <div class="expert-avatar"><i class="fas fa-user-md"></i></div>
+            <div class="expert-info">
+              <h3>${exp.name} <span style="font-size:0.9rem; font-weight:400; color:#5b8aa8;">${exp.dept}</span></h3>
+              <div class="expert-meta">${exp.title}</div>
+              <p>${exp.desc}</p>
+            </div>
+            <button class="btn-outline view-expert" data-id="${exp.id}">查看详情</button>
+          </div>
+        `).join('');
+        document.querySelectorAll('.view-expert').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const expert = experts.find(ex => ex.id === id);
+            if (expert) showExpertDetail(expert);
+          });
+        });
+      }
+
+      function showExpertDetail(expert) {
+        document.getElementById('expertDetailContent').innerHTML = `
+          <div style="background:white; border-radius:28px; padding:36px; box-shadow:var(--shadow-card);">
+            <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+              <i class="fas fa-user-circle" style="font-size:5.5rem; color:var(--primary-blue);"></i>
+              <div>
+                <h2 style="color:var(--primary-blue);">${expert.name}</h2>
+                <p style="font-weight:600; font-size:1.2rem;">${expert.title}</p>
+                <p style="color:var(--secondary-blue);">${expert.dept}</p>
+              </div>
+            </div>
+            <pre style="white-space: pre-wrap; font-family: inherit; font-size:1.05rem; background: #f9fcff; padding: 20px; border-radius: 16px; line-height: 1.7; margin-top: 24px;">${expert.full}</pre>
+          </div>
+        `;
+        showPage('expertDetail');
+      }
+
+      function showArticleDetail(article) {
+        const contentHtml = article.html || `<pre style="white-space: pre-wrap; font-family: inherit; font-size:1.05rem; background: #f9fcff; padding: 20px; border-radius: 16px; line-height: 1.7;">${article.content}</pre>`;
+        document.getElementById('articleDetailContent').innerHTML = `
+          <div style="background:white; border-radius:28px; padding:36px; box-shadow:var(--shadow-card);">
+            <span class="badge" style="margin-bottom:14px; display:inline-block;">${article.type}</span>
+            <h2 style="color:var(--primary-blue);">${article.title}</h2>
+            <p style="font-style:italic; color:#2c7da0; margin:10px 0;">${article.summary}</p>
+            <hr style="margin:24px 0; border-color:#d4e2f0;">
+            ${contentHtml}
+          </div>
+        `;
+        showPage('articleDetail');
+      }
+
+      function performSearch(term) {
+        if (!term.trim()) { alert('请输入搜索内容'); return; }
+        const t = term.trim().toLowerCase();
+        const matchedExperts = experts.filter(e => e.name.includes(t) || e.dept.toLowerCase().includes(t) || e.title.includes(t) || e.desc.includes(t) || e.full.includes(t));
+        const matchedArticles = articles.filter(a => a.title.includes(t) || a.summary.includes(t) || a.type.includes(t) || a.content.includes(t));
+        document.getElementById('searchTitle').innerHTML = `🔍 搜索结果 <span class="en-title">Results for "${term}"</span>`;
+        const container = document.getElementById('searchResultsContainer');
+        let html = '';
+        if (matchedExperts.length === 0 && matchedArticles.length === 0) {
+          html = '<p style="color:#666;">未找到相关医生或报告。</p>';
+        } else {
+          if (matchedExperts.length) {
+            html += '<h3 style="color:var(--primary-blue); margin-bottom:12px;"><i class="fas fa-user-md"></i> 专家</h3>';
+            matchedExperts.forEach(exp => html += `<div class="search-result-item"><div class="result-content"><h4>${exp.name}</h4><p>${exp.title} · ${exp.dept}</p><span class="badge">医生</span></div><button class="btn-outline view-search-expert" data-id="${exp.id}">查看</button></div>`);
+          }
+          if (matchedArticles.length) {
+            html += '<h3 style="color:var(--primary-blue); margin:24px 0 12px;"><i class="far fa-file-alt"></i> 报告/文章</h3>';
+            matchedArticles.forEach(art => html += `<div class="search-result-item"><div class="result-content"><h4>${art.title}</h4><p>${art.summary}</p><span class="badge">${art.type}</span></div><button class="btn-outline view-search-article" data-id="${art.id}">阅读</button></div>`);
+          }
+        }
+        container.innerHTML = html;
+        document.querySelectorAll('.view-search-expert').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const expert = experts.find(ex => ex.id === id);
+            if (expert) showExpertDetail(expert);
+          });
+        });
+        document.querySelectorAll('.view-search-article').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const article = articles.find(a => a.id === id);
+            if (article) showArticleDetail(article);
+          });
+        });
+        showPage('searchPage');
+      }
+
+      document.getElementById('heroSearchBtn').addEventListener('click', () => performSearch(document.getElementById('heroSearchInput').value));
+      document.getElementById('quickSearchBtn').addEventListener('click', () => performSearch(document.getElementById('quickSearchInput').value));
+      document.getElementById('heroSearchInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(e.target.value); });
+      document.getElementById('quickSearchInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(e.target.value); });
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = link.dataset.page;
+          if (page === 'home') showPage('home');
+          else if (page === 'experts') { renderExpertList(); showPage('experts'); }
+          else if (page === 'searchPage') showPage('searchPage');
+        });
+      });
+
+      document.querySelectorAll('.nav-placeholder').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert(link.dataset.msg + ' 功能正在建设中，敬请期待！');
+        });
+      });
+
+      document.getElementById('backToExpertsBtn').addEventListener('click', () => { renderExpertList(); showPage('experts'); });
+      document.getElementById('backToSearchBtn').addEventListener('click', () => showPage('searchPage'));
+      document.getElementById('backToHomeFromNewsBtn').addEventListener('click', () => showPage('home'));
+      document.getElementById('logoHome').addEventListener('click', () => showPage('home'));
+
+      renderHomeReports();
+      renderNews();
+      renderSchedule();
+      renderExpertList();
+    })();
+  </script>
+</body>
+</html>
